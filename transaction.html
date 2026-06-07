@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FloatBook — New transaction</title>
+<meta name="theme-color" content="#0A0E13">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="txn">
+
+  <div class="txn-head">
+    <button class="txn-back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="txn-title">New transaction</div>
+  </div>
+
+  <div class="txn-sec">
+    <div class="txn-label">Which machine?</div>
+    <div class="chip-scroll" id="machineChips"></div>
+  </div>
+
+  <div class="txn-sec">
+    <div class="txn-label">Type</div>
+    <div class="chip-row" id="typeChips"></div>
+  </div>
+
+  <div class="txn-sec">
+    <div class="txn-label">Amount</div>
+    <div class="amt-wrap"><span class="amt-naira">₦</span><input class="dinput amt" id="amount" type="number" inputmode="numeric" placeholder="0"></div>
+  </div>
+
+  <div class="txn-sec">
+    <div class="txn-label">Charge (your fee)</div>
+    <div class="amt-wrap sm"><span class="amt-naira">₦</span><input class="dinput amt" id="charge" type="number" inputmode="numeric" placeholder="0"></div>
+    <div class="charge-presets" id="presets"></div>
+    <div class="charge-hint" id="chargeHint"></div>
+  </div>
+
+  <div class="txn-sec">
+    <div class="txn-label">Customer <span style="text-transform:none;font-weight:500">(optional)</span></div>
+    <input class="dinput" id="customer" type="text" placeholder="Name (e.g. Chidi)">
+  </div>
+
+  <div class="preview" id="preview">
+    <div class="pv-title">What will happen</div>
+    <div class="pv-row"><span>Cash</span><b id="pvCash">—</b></div>
+    <div class="pv-row"><span id="pvMachineName">Machine</span><b id="pvMachine">—</b></div>
+    <div class="pv-row pv-bank"><span>Bank charge</span><b id="pvBank">₦0</b></div>
+    <div class="pv-row profit"><span>Your profit (after bank)</span><b id="pvProfit">₦0</b></div>
+  </div>
+
+  <div id="txn-msg"></div>
+</div>
+
+<div class="txn-foot">
+  <button class="btn btn-primary" id="record">Record transaction</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cache.js"></script>
+<script src="js/bankcharges.js"></script>
+<script src="js/transaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FloatBook — More</title>
+<meta name="theme-color" content="#0A0E13">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="hi-wrap"><div class="hi">More</div><div class="clock">Tools &amp; settings</div></div></header>
+
+  <div class="hub-sec">
+    <div class="hub-sec-title">Money</div>
+    <a class="hub-item" href="loans.html"><span class="hub-ic" style="background:rgba(108,75,224,.16)">💸</span><div class="hub-text"><b>Loans</b><span>Money you lent out or borrowed</span></div><span class="chev">›</span></a>
+    <a class="hub-item" href="expenses.html"><span class="hub-ic" style="background:rgba(245,181,68,.16)">🧾</span><div class="hub-text"><b>Expenses</b><span>Log rent, data, transport, light</span></div><span class="chev">›</span></a>
+    <a class="hub-item" href="move.html"><span class="hub-ic" style="background:rgba(52,229,168,.16)">🔄</span><div class="hub-text"><b>Move money</b><span>Cash ↔ machine, capital, profit</span></div><span class="chev">›</span></a>
+    <a class="hub-item" href="reconcile.html"><span class="hub-ic" style="background:rgba(46,123,255,.16)">🧮</span><div class="hub-text"><b>End-of-day reconcile</b><span>Count cash, catch shortfalls</span></div><span class="chev">›</span></a>
+  </div>
+
+  <div class="hub-sec">
+    <div class="hub-sec-title">Setup</div>
+    <a class="hub-item" href="tiers.html"><span class="hub-ic" style="background:rgba(52,229,168,.16)">🏷️</span><div class="hub-text"><b>Charge tiers</b><span>Auto-fill your fees</span></div><span class="chev">›</span></a>
+    <a class="hub-item" href="machines.html"><span class="hub-ic" style="background:rgba(39,194,129,.16)">📟</span><div class="hub-text"><b>Machines</b><span>Add, rename, set alerts</span></div><span class="chev">›</span></a>
+    <a class="hub-item" href="profile.html"><span class="hub-ic" style="background:rgba(245,181,68,.16)">🏪</span><div class="hub-text"><b>Shop profile</b><span>Name &amp; phone</span></div><span class="chev">›</span></a>
+  </div>
+
+  <div class="hub-sec">
+    <div class="hub-sec-title">Insights</div>
+    <a class="hub-item" href="reports.html"><span class="hub-ic" style="background:rgba(52,229,168,.16)">📊</span><div class="hub-text"><b>Reports</b><span>Profit, volume &amp; breakdowns</span></div><span class="chev">›</span></a>
+    <a class="hub-item" href="wareport.html"><span class="hub-ic" style="background:rgba(39,194,129,.16)">📲</span><div class="hub-text"><b>WhatsApp report</b><span>Send daily / weekly summary</span></div><span class="chev">›</span></a>
+    <a class="hub-item" href="export.html"><span class="hub-ic" style="background:rgba(126,138,153,.16)">⬇️</span><div class="hub-text"><b>Export</b><span>Download a CSV backup</span></div><span class="chev">›</span></a>
+  </div>
+
+  <div class="hub-sec">
+    <div class="hub-sec-title">Account</div>
+    <div class="hub-item" id="signout"><span class="hub-ic" style="background:rgba(255,107,107,.16)">🚪</span><div class="hub-text"><b>Sign out</b><span>Log out of FloatBook</span></div><span class="chev">›</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden>Coming soon 🛠️</div>
+
+<nav class="nav">
+  <a class="nav-item" href="home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a class="nav-item" href="history.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</a>
+  <a class="fab" href="transaction.html" aria-label="New transaction"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+  <a class="nav-item" href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>Reports</a>
+  <a class="nav-item active" href="more.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>More</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cache.js"></script>
+<script>
+  var toast=document.getElementById('toast'); var tt;
+  document.querySelectorAll('[data-soon]').forEach(function(el){ el.addEventListener('click',function(){ toast.hidden=false; clearTimeout(tt); tt=setTimeout(function(){toast.hidden=true;},1600); }); });
+  document.getElementById('signout').addEventListener('click', async function(){ if(confirm('Sign out of FloatBook?')){ await sb.auth.signOut(); window.location.href='index.html'; } });
+</script>
+</body>
+</html>

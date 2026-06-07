@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FloatBook — Shop profile</title><meta name="theme-color" content="#0A0E13"><link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="app">
+  <div class="txn-head" style="margin-bottom:16px">
+    <button class="txn-back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="txn-title">Shop profile</div>
+  </div>
+  <div class="field"><label>Shop name</label><input class="dinput" id="shop" type="text" placeholder="JKB POS Services"></div>
+  <div class="field"><label>Phone number</label><input class="dinput" id="phone" type="tel" placeholder="0803 000 0000"></div>
+  <button class="btn btn-primary" id="save" style="margin-top:8px">Save changes</button>
+  <div id="prof-msg" style="margin-top:14px;text-align:center;font-size:.82rem;font-weight:600;min-height:18px"></div>
+</div>
+<nav class="nav">
+  <a class="nav-item" href="home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a class="nav-item" href="history.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</a>
+  <a class="fab" href="transaction.html"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+  <a class="nav-item" href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>Reports</a>
+  <a class="nav-item active" href="more.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>More</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cache.js"></script><script src="js/profile.js"></script>
+</body></html>

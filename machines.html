@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FloatBook — Machines</title>
+<meta name="theme-color" content="#0A0E13">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <div class="txn-head" style="margin-bottom:14px">
+    <button class="txn-back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="txn-title">Machines</div>
+  </div>
+
+  <div id="mList"></div>
+
+  <button class="btn btn-primary" id="newBtn" style="margin-top:14px">+ Add machine</button>
+
+  <div class="loan-form" id="newForm" hidden>
+    <div class="txn-label">Provider</div>
+    <div class="prov-chips" id="provChips"></div>
+    <input class="dinput" id="mName" type="text" placeholder="Account name" style="margin-top:12px">
+    <div class="amt-wrap" style="margin-top:10px"><span class="amt-naira">₦</span><input class="dinput amt" id="mBal" type="number" inputmode="numeric" placeholder="Current balance"></div>
+    <div class="amt-wrap sm" style="margin-top:10px"><span class="amt-naira">₦</span><input class="dinput amt" id="mThresh" type="number" inputmode="numeric" placeholder="Low-balance alert (e.g. 20000)"></div>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn btn-ghost" id="cancelNew">Cancel</button>
+      <button class="btn btn-primary" id="saveNew">Add machine</button>
+    </div>
+  </div>
+
+  <div id="mach-msg"></div>
+</div>
+
+<nav class="nav">
+  <a class="nav-item" href="home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a class="nav-item" href="history.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</a>
+  <a class="fab" href="transaction.html" aria-label="New transaction"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+  <a class="nav-item" href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>Reports</a>
+  <a class="nav-item active" href="more.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>More</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cache.js"></script>
+<script src="js/bankcharges.js"></script>
+<script src="js/machines.js"></script>
+</body>
+</html>

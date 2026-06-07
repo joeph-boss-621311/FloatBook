@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FloatBook — Sign in</title>
+<meta name="theme-color" content="#0A0E13">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth">
+  <div class="auth-shell">
+
+    <!-- LEFT brand panel (desktop) -->
+    <aside class="auth-brandpanel">
+      <div class="bp-cap">POS shop money management, made simple.</div>
+      <div class="bp-mid">
+        <h1 class="bp-headline">Manage<br>your money</h1>
+        <div class="preview-card">
+          <div class="pc-label">Main balance</div>
+          <div class="pc-bal">₦612,400</div>
+          <div class="pc-bars">
+            <span style="height:40%"></span><span style="height:65%"></span><span style="height:48%"></span>
+            <span style="height:88%"></span><span style="height:60%"></span><span style="height:100%"></span>
+            <span style="height:54%"></span>
+          </div>
+        </div>
+      </div>
+      <div class="bp-foot">© 2026 FloatBook · Built for POS shops</div>
+      <span class="ring"></span>
+    </aside>
+
+    <!-- RIGHT form side -->
+    <main class="auth-formside">
+      <div class="fs-top">
+        <div class="brand-lite">
+          <span class="bm"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 7l3-3h12l3 3"/><path d="M16 13h.01"/></svg></span>
+          FloatBook
+        </div>
+        <div class="fs-switch"><span id="switchLabel">New here?</span><a id="switchBtn">Create account</a></div>
+      </div>
+
+      <div class="fs-body">
+        <h2 class="fs-h" id="authTitle">Sign in</h2>
+        <p class="fs-sub" id="authSubtitle">Welcome back — access your shop dashboard.</p>
+
+        <!-- SIGN IN -->
+        <form class="form active" id="form-signin" autocomplete="off">
+          <div class="field">
+            <label>Email</label>
+            <input class="input" type="email" id="si-email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input class="input" type="password" id="si-pass" placeholder="••••••••">
+              <button type="button" class="pw-eye" data-eye></button>
+            </div>
+          </div>
+          <span class="forgot" id="forgot">Forgot password?</span>
+          <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+
+        <!-- SIGN UP -->
+        <form class="form" id="form-signup" autocomplete="off">
+          <div class="field">
+            <label>Shop name</label>
+            <input class="input" type="text" id="su-shop" placeholder="JKB POS Services">
+          </div>
+          <div class="field">
+            <label>Phone number</label>
+            <input class="input" type="tel" id="su-phone" placeholder="0803 000 0000">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input class="input" type="email" id="su-email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input class="input" type="password" id="su-pass" placeholder="At least 6 characters">
+              <button type="button" class="pw-eye" data-eye></button>
+            </div>
+            <div class="meter" id="meter"><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+            <div class="meter-label" id="meterLabel"></div>
+          </div>
+          <div class="field">
+            <label>Repeat password</label>
+            <div class="pw-wrap">
+              <input class="input" type="password" id="su-pass2" placeholder="Re-enter password">
+              <button type="button" class="pw-eye" data-eye></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Create account</button>
+        </form>
+
+        <div id="auth-msg"></div>
+        <div class="fs-footer">Protected per-shop with row-level security</div>
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cache.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

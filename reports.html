@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FloatBook — Reports</title>
+<meta name="theme-color" content="#0A0E13">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="hi-wrap"><div class="hi">Reports</div><div class="clock" id="sub">Your numbers</div></div></header>
+
+  <div class="chip-row" id="period" style="margin-bottom:16px"></div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">Profit — last 7 days</div>
+    <div class="vbars" id="trend"></div>
+    <div class="vlabels" id="trendLabels"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Profit by service</div>
+    <div id="byType"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Profit by machine</div>
+    <div id="byMachine"></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <a class="nav-item" href="home.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a class="nav-item" href="history.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</a>
+  <a class="fab" href="transaction.html" aria-label="New transaction"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+  <a class="nav-item active" href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>Reports</a>
+  <a class="nav-item" href="more.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>More</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cache.js"></script>
+<script src="js/bankcharges.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

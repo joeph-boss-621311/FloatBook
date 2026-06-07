@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FloatBook — Set up</title>
+<meta name="theme-color" content="#0A0E13">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wiz">
+
+  <div class="wiz-head">
+    <div class="wiz-brand">
+      <span class="bm"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 7l3-3h12l3 3"/><path d="M16 13h.01"/></svg></span>
+      FloatBook
+    </div>
+    <div class="wiz-progress" id="progress">
+      <span class="pseg"></span><span class="pseg"></span><span class="pseg"></span><span class="pseg"></span><span class="pseg"></span>
+    </div>
+  </div>
+
+  <div class="wiz-body">
+
+    <!-- 0 Welcome -->
+    <div class="wiz-step active" data-step="0">
+      <div class="step-ic">👋</div>
+      <h2 class="step-h">Welcome<span id="welcomeName"></span></h2>
+      <p class="step-p">Let's set up your float — takes about a minute. We'll add your starting cash and machines so your dashboard is accurate from day one.</p>
+    </div>
+
+    <!-- 1 Cash -->
+    <div class="wiz-step" data-step="1">
+      <div class="step-ic">💵</div>
+      <h2 class="step-h">Cash on hand</h2>
+      <p class="step-p">How much physical cash is in your drawer right now? This is the pool all your machines share.</p>
+      <div class="step-content">
+        <div class="amt-wrap"><span class="amt-naira">₦</span><input class="dinput amt" id="startCash" type="number" inputmode="numeric" placeholder="0"></div>
+      </div>
+    </div>
+
+    <!-- 2 Machines -->
+    <div class="wiz-step" data-step="2">
+      <div class="step-ic">📟</div>
+      <h2 class="step-h">Add your machines</h2>
+      <p class="step-p">Every POS account you run. Tap to add, then type each one's current balance.</p>
+      <div class="step-content">
+        <div class="prov-chips" id="provChips"></div>
+        <div class="m-list" id="mList"></div>
+        <div class="m-empty" id="mEmpty">No machines added yet — tap one above.</div>
+      </div>
+    </div>
+
+    <!-- 3 Expenses (intro only) -->
+    <div class="wiz-step" data-step="3">
+      <div class="step-ic">🧾</div>
+      <h2 class="step-h">Tracking what you spend</h2>
+      <p class="step-p">Rent, data, light, transport — log them as expenses and FloatBook subtracts them, so your profit is the real number, not just charges.</p>
+      <div class="teach">
+        <span class="ti">➕</span>
+        <div>
+          <div class="tt">You'll add expenses anytime</div>
+          <div class="td">Just tap the + on your dashboard and pick "Expense". Nothing to set up now — this is only so you know where it lives.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Done -->
+    <div class="wiz-step" data-step="4">
+      <div class="step-ic">🎉</div>
+      <h2 class="step-h">You're all set</h2>
+      <p class="step-p">Here's what you're starting with. Tap finish and your dashboard is ready.</p>
+      <div class="step-content">
+        <div class="sum-row"><span class="sl">Cash on hand</span><span class="sv" id="sumCash">₦0</span></div>
+        <div class="sum-row"><span class="sl">Machines added</span><span class="sv" id="sumMachines">0</span></div>
+        <div class="sum-total"><span class="sl">Starting balance</span><span class="sv" id="sumTotal">₦0</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="wiz-foot">
+    <button class="btn btn-back" id="backBtn" hidden>Back</button>
+    <button class="btn btn-primary" id="nextBtn">Let's go</button>
+  </div>
+  <div id="wiz-msg"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cache.js"></script>
+<script src="js/setup.js"></script>
+</body>
+</html>
